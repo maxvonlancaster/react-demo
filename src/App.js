@@ -1,23 +1,24 @@
-import logo from './logo.svg';
 import './App.css';
+import TodoList from './components/todoList';
+import UpdateList from './components/updateList';
+import { useState } from 'react';
 
 function App() {
+  const [tasks, updateTasks] = useState(['Task 1', 'Task 2', 'Task 3']);
+
+  const addTask = (newTask) => {
+    updateTasks((prev) => [...prev, newTask]);
+  };
+
+  const removeTask = (indexToRemove) => {
+    updateTasks((prev) => prev.filter((_, i) => i !== indexToRemove));
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className='container'>
+      <h2>Tasks list </h2>
+      <UpdateList onAddTask={addTask} />
+      <TodoList tasks={tasks} onDelete={removeTask} />
     </div>
   );
 }
